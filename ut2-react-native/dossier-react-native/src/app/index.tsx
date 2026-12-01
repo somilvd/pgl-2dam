@@ -29,6 +29,8 @@ export default function Index() {
       <Link href="/stack/p20" style={styles.enlace}>Práctica 20</Link>
       <Link href="/stack/p21" style={styles.enlace}>Práctica 21</Link>
       <Link href="/stack/p22" style={styles.enlace}>Práctica 22</Link>
+      <Link href="/drawer/p26" style={styles.enlace}>Práctica 26</Link>
+
     </ScrollView>
   );
 }

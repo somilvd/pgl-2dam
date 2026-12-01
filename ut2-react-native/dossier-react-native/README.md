@@ -817,3 +817,31 @@ Añado 2 tareas:
 ![](./capturas/practica22-segunda.png)
 
 ![](./capturas/practica22-primera.png)
+
+## Práctica 23. Lista de tareas
+
+En esta práctica he construido una aplicación de gestión de tareas dividida en dos pantallas dentro de `src/app/stack/p23/` (implementadas en `src/screens/`): un listado principal con `FlatList` y una pantalla de creación/edición. Mediante un proveedor de contexto (`TodoContext`) definido en `src/context/`, se comparten el estado y las operaciones CRUD (añadir, marcar como completada con texto tachado, editar y eliminar) sin perder los datos al navegar entre vistas.
+
+### Resultado
+
+He logrado gestionar de forma centralizada una lista de tareas con identificadores únicos mediante `Context`, sincronizando en tiempo real los cambios realizados en la pantalla de edición con el listado principal y manteniendo el historial de navegación en `Stack`.
+
+Listado de tareas y pantalla de edición:
+![](./capturas/practica23-primera.png)
+
+![](./capturas/practica23-segunda.png)
+
+---
+
+## Práctica 26. Aplicación de mascotas
+
+En esta práctica he desarrollado una aplicación de catálogo de mascotas organizada mediante un menú lateral (`Drawer`) en `src/app/drawer/p26/` con cabecera personalizada y rutas dinámicas (`[id].tsx`) para evitar duplicar pantallas de detalle. La interfaz aprovecha los componentes reutilizables `MascotaCard` y `MascotaDetalle` definidos en `src/components/` junto con los datos estructurados en `src/constants/mascotas.ts`.
+
+### Resultado
+
+He conseguido implementar una navegación fluida con `Drawer` para filtrar categorías de mascotas y navegar dinámicamente a la ficha individual de cada animal pasando su identificador por parámetros de ruta, manteniendo la práctica accesible desde el índice general.
+
+Menú lateral, listado y ficha de detalle:
+
+![](./capturas/practica26.png)
+
