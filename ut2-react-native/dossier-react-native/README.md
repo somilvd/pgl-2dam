@@ -751,7 +751,6 @@ La carpeta contiene su propio navegador de pila (`_layout.tsx` con `Stack` de `e
 Código principal de navegación en `src/app/stack/p20/_layout.tsx` y `index.tsx`:
 
 ```tsx
-// src/app/stack/p20/_layout.tsx
 export default function P20Layout() {
   return (
     <Stack>
@@ -763,7 +762,6 @@ export default function P20Layout() {
 ```
 
 ```tsx
-// Navegación desde HomeScreen hacia detalle
 <TouchableOpacity onPress={() => router.push('/stack/p20/detalle')}>
   <Text>Ir a la segunda pantalla</Text>
 </TouchableOpacity>
@@ -835,7 +833,7 @@ Listado de tareas y pantalla de edición:
 
 ## Práctica 26. Aplicación de mascotas
 
-En esta práctica he desarrollado una aplicación de catálogo de mascotas organizada mediante un menú lateral (`Drawer`) en `src/app/drawer/p26/` con cabecera personalizada y rutas dinámicas (`[id].tsx`) para evitar duplicar pantallas de detalle. La interfaz aprovecha los componentes reutilizables `MascotaCard` y `MascotaDetalle` definidos en `src/components/` junto con los datos estructurados en `src/constants/mascotas.ts`.
+En esta práctica he desarrollado una aplicación de catálogo de mascotas organizada mediante un menú lateral (`Drawer`) en `src/app/drawer/p26/` con cabecera personalizada y rutas dinámicas (`id.tsx`) para evitar duplicar pantallas de detalle. La interfaz aprovecha los componentes reutilizables `MascotaCard` y `MascotaDetalle` definidos en `src/components/` junto con los datos estructurados en `src/constants/mascotas.ts`.
 
 ### Resultado
 
@@ -845,3 +843,6 @@ Menú lateral, listado y ficha de detalle:
 
 ![](./capturas/practica26.png)
 
+## Práctica 27. Tabs combinadas con Stack
+
+Durante esta práctica he reestructurado el proyecto.
