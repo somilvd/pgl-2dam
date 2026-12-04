@@ -29,6 +29,11 @@ export default function RootLayout() {
       <Stack.Screen name="stack/p21" options={{ headerShown: false }} />
       <Stack.Screen name="drawer/p26" options={{ headerShown: false }} />
       <Stack.Screen name="tabs/p27" options={{ headerShown: false }} />
+      <Stack.Screen name="pokemon/p28" options={{ headerShown: false }} />
+      <Stack.Screen name="practica29" options={{ title: 'Práctica 29' }} />
+      <Stack.Screen name="practica30" options={{ title: 'Práctica 30' }} />
+      <Stack.Screen name="practica31" options={{ title: 'Práctica 31' }}/>
+      <Stack.Screen name="practica32" options={{ title: 'Práctica 32' }} />
     </Stack>
   );
 }

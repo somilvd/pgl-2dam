@@ -845,4 +845,112 @@ Menú lateral, listado y ficha de detalle:
 
 ## Práctica 27. Tabs combinadas con Stack
 
-Durante esta práctica he reestructurado el proyecto.
+En esta práctica he implementado una combinación de navegación mediante pestañas (Tabs) y navegación Stack utilizando Expo Router. El objetivo es poder cambiar entre diferentes secciones de la aplicación y, desde una de ellas, acceder a una pantalla de detalle y volver sin perder la navegación de las pestañas.
+
+Para organizar el ejercicio he creado una carpeta propia dentro de `src/app/tabs/p27/`, manteniendo separadas las configuraciones de navegación y las pantallas de cada sección.
+
+### Navegación mediante Tabs y Stack
+
+He configurado dos pestañas principales:
+
+- **Pokémon:** contiene la sección donde se consultan y muestran los Pokémon.
+- **Perfil:** muestra una pantalla con información de perfil.
+
+Dentro de la pestaña Pokémon he implementado una navegación Stack con dos pantallas:
+
+- **Lista de Pokémon:** muestra los Pokémon obtenidos desde la API.
+- **Detalle del Pokémon:** muestra información del Pokémon seleccionado.
+
+De esta manera, puedo entrar en el detalle de un Pokémon y volver a la lista sin perder la estructura de navegación.
+
+### Resultado
+
+![](./capturas/practica27-inicio.png)
+
+![](./capturas/practica27-pokemon.png)
+
+
+
+## Práctica 28. Aplicación Pokémon y permisos de ubicación
+
+En esta práctica he desarrollado una aplicación que utiliza la API de PokéAPI para mostrar información de diferentes Pokémon. También trabajaré con los permisos de ubicación mediante Expo Location.
+
+He creado una pantalla principal con un listado de Pokémon que muestra sus imágenes y nombres. Para ello he utilizado `FlatList` y un componente reutilizable llamado `PokemonCard`.
+
+Al seleccionar un Pokémon se accede a una pantalla de detalle donde se muestra su imagen, nombre, número, altura, peso y tipos.
+
+Las peticiones a la API se realizan mediante `fetch`, utilizando funciones separadas en `src/api/pokemon.ts`.
+
+También he implementado estados de carga y mensajes de error para controlar los problemas de conexión.
+
+### Resultado
+
+![](./capturas/practica28-inicio.png)
+
+![](./capturas/practica28-pokemon.png)
+
+
+## Práctica 29. Localización del dispositivo
+
+En esta práctica he desarrollado una pantalla para solicitar permisos de ubicación y obtener las coordenadas actuales del dispositivo utilizando Expo Location.
+
+He implementado dos botones: uno para solicitar el permiso de ubicación y otro para obtener la posición actual. Cuando se concede el permiso, se muestran la latitud y la longitud en pantalla.
+
+También he añadido mensajes para informar al usuario si rechaza el permiso o si se produce algún error al obtener la ubicación.
+
+Por último, he comprobado el funcionamiento utilizando una ubicación simulada desde Android Studio.
+
+### Resultado
+
+![](./capturas/practica29-inicio.png)
+
+![](./capturas/practica29-permiso.png)
+
+![](./capturas/practica29-ubicacion.png)
+
+
+## Práctica 30. Historial de ubicaciones
+
+En esta práctica he ampliado la funcionalidad de localización de la práctica 29, incorporando el almacenamiento persistente de las posiciones mediante AsyncStorage.
+
+He implementado un botón para obtener la ubicación actual del dispositivo, solicitando el permiso cuando sea necesario. Cada posición guarda la latitud, la longitud y la fecha mediante un timestamp.
+
+También he añadido un botón **Historial**, que recupera todas las ubicaciones almacenadas y las muestra en pantalla. Para ello utilizo `getItem`, `JSON.parse` y `setItem`, añadiendo cada nueva posición al historial existente sin eliminar las anteriores.
+
+Por último, he comprobado que se pueden guardar varias ubicaciones simuladas desde Android Studio y que permanecen almacenadas al cerrar y volver a abrir la aplicación.
+
+### Resultado
+
+![](./capturas/practica30.png)
+
+## Práctica 31. Contenido web y noticias
+
+En esta práctica he desarrollado una pantalla que permite visualizar contenido web y consultar noticias mediante una fuente RSS.
+
+He utilizado `react-native-webview` para cargar páginas web directamente dentro de la aplicación. También he instalado `fast-xml-parser` para transformar el contenido XML de la fuente RSS en objetos JavaScript.
+
+He creado el archivo `src/api/noticias.ts`, donde realizo la petición a la fuente RSS de BBC Mundo mediante `fetch` y obtengo los títulos y enlaces de las noticias.
+
+En `Practica31Screen.tsx` he implementado una lista de noticias utilizando `FlatList`. Al seleccionar una noticia, se abre su página mediante `WebView`. También he añadido un botón para cargar la página principal de BBC Mundo y volver a la lista de noticias.
+
+### Resultado
+
+![](./capturas/practica31-inicio.png)
+
+![](./capturas/practica31-noticia.png)
+
+## Práctica 32. Guardar personas
+
+En esta práctica he desarrollado un formulario para dar de alta personas y almacenar sus datos en una base de datos SQLite local.
+
+He creado el archivo `src/api/personas.ts`, donde configuro la conexión con la base de datos `personas.db` y preparo la tabla `personas` mediante `CREATE TABLE IF NOT EXISTS`. De esta forma, evito que se creen tablas duplicadas cada vez que entro en la pantalla.
+
+En `Practica32Screen.tsx` he implementado un formulario con tres campos: nombre, apellidos y edad. También he añadido comprobaciones para evitar guardar campos vacíos o edades no válidas.
+
+Para almacenar los registros he utilizado `runAsync`, pasando los valores mediante parámetros para insertarlos en la tabla. Cuando una persona se guarda correctamente, aparece un mensaje de confirmación y se limpian los campos del formulario.
+
+### Resultado
+
+![](./capturas/practica32-inicio.png)
+
+![](./capturas/practica32-guardar-persona.png)

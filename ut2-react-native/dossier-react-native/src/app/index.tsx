@@ -30,7 +30,12 @@ export default function Index() {
       <Link href="/stack/p21" style={styles.enlace}>Práctica 21</Link>
       <Link href="/stack/p22" style={styles.enlace}>Práctica 22</Link>
       <Link href="/drawer/p26" style={styles.enlace}>Práctica 26</Link>
-
+      <Link href="/practica27" style={styles.enlace}>Práctica 27</Link>
+      <Link href="/pokemon/p28" style={styles.enlace}>Práctica 28</Link>
+      <Link href="/practica29" style={styles.enlace}>Práctica 29</Link>
+      <Link href="/practica30" style={styles.enlace}>Práctica 30</Link>
+      <Link href="/practica31" style={styles.enlace}> Práctica 31 </Link>
+      <Link href="/practica32" style={styles.enlace}> Práctica 32 </Link>
     </ScrollView>
   );
 }
