@@ -25,3 +25,16 @@ export async function guardarPersona(
         edad
     );
 }
+
+export type Persona = {
+    id: number;
+    nombre: string;
+    apellidos: string;
+    edad: number;
+};
+
+export async function obtenerPersonas(): Promise<Persona[]> {
+    return await db.getAllAsync<Persona>(
+        'SELECT * FROM personas ORDER BY id DESC'
+    );
+}

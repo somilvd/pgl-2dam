@@ -954,3 +954,70 @@ Para almacenar los registros he utilizado `runAsync`, pasando los valores median
 ![](./capturas/practica32-inicio.png)
 
 ![](./capturas/practica32-guardar-persona.png)
+
+## Práctica 33. Recuperar personas
+
+En esta práctica he ampliado la aplicación de la práctica 32 para recuperar y mostrar las personas almacenadas en la base de datos SQLite.
+
+He añadido la función `obtenerPersonas()` en `src/api/personas.ts`, utilizando `getAllAsync` para recuperar todos los registros de la tabla `personas`.
+
+En `Practica33Screen.tsx` he creado un listado mediante `FlatList`, donde muestro el nombre, los apellidos y la edad de cada persona. También he añadido un mensaje para indicar cuándo todavía no hay registros guardados.
+
+Para actualizar automáticamente el listado he utilizado `useFocusEffect`, que vuelve a consultar la base de datos cada vez que entro en la pantalla. De esta manera, cuando guardo una nueva persona desde la práctica 32 y regreso a la práctica 33, aparece automáticamente en el listado.
+
+Ambas prácticas siguen utilizando la misma base de datos `personas.db` y son accesibles desde el menú principal.
+
+### Resultado
+
+![](./capturas/practica33.png)
+
+
+## Práctica 34. Tienda de productos
+
+En esta práctica he desarrollado una aplicación de tienda utilizando SQLite para almacenar productos y Expo Router para organizar la navegación mediante pestañas.
+
+He creado dos pestañas principales: **Añadir producto**, donde puedo introducir el nombre, el precio, el stock y seleccionar si el producto está retirado mediante un interruptor; y **Consultar productos**, donde puedo recuperar y mostrar los productos guardados.
+
+He creado el archivo `src/api/productos.ts`, donde configuro la base de datos `tienda.db` y la tabla `productos`. También he implementado las funciones necesarias para guardar y recuperar los registros mediante `runAsync` y `getAllAsync`.
+
+En la pestaña de consulta he añadido filtros para buscar productos por una parte de su nombre y establecer un precio mínimo y máximo. También he incorporado un interruptor para ordenar los resultados alfabéticamente por nombre.
+
+Por último, he organizado las pantallas en `src/screens/tienda/` y he configurado las pestañas dentro de `src/app/practica34/`, manteniendo separadas las dos funcionalidades de la aplicación.
+
+### Resultado
+
+![](./capturas/practica34-guardar-producto.png)
+
+![](./capturas/practica34-consultar-producto.png)
+
+
+## Práctica 35. Crear categorías
+
+En esta práctica he ampliado la tienda de la práctica 34 añadiendo una funcionalidad para registrar y consultar categorías mediante SQLite.
+
+He creado el archivo `src/api/categorias.ts`, donde utilizo la misma base de datos `tienda.db` y preparo una nueva tabla llamada `categorias`. También he implementado las funciones `guardarCategoria()` y `obtenerCategorias()` para insertar y recuperar los registros.
+
+He creado dos pantallas: **Añadir categoría**, donde puedo introducir el nombre de una categoría y guardarla, y **Consultar categorías**, donde recupero y muestro las categorías almacenadas mediante `FlatList`.
+
+Por último, he añadido dos pestañas utilizando Expo Router, manteniendo separadas las funcionalidades de registro y consulta. Las categorías se almacenan en una tabla independiente, por lo que se conservan los productos de la práctica anterior.
+
+### Resultado
+
+![](./capturas/practica35.png)
+
+
+## Práctica 35. Crear categorías
+
+En esta práctica he ampliado la tienda de la práctica 34 añadiendo una funcionalidad para registrar y consultar categorías mediante SQLite.
+
+He creado el archivo `src/api/categorias.ts`, donde utilizo la misma base de datos `tienda.db` y preparo una nueva tabla llamada `categorias`. También he implementado las funciones `guardarCategoria()` y `obtenerCategorias()` para insertar y recuperar los registros.
+
+He creado dos pantallas: **Añadir categoría**, donde puedo introducir el nombre de una categoría y guardarla, y **Consultar categorías**, donde recupero y muestro las categorías almacenadas mediante `FlatList`.
+
+Por último, he añadido dos pestañas utilizando Expo Router, manteniendo separadas las funcionalidades de registro y consulta. Las categorías se almacenan en una tabla independiente, por lo que se conservan los productos de la práctica anterior.
+
+### Resultado
+
+![](./capturas/practica35-guardar-categorias.png)
+
+![](./capturas/practica35-consultar-categorias.png)
