@@ -9,6 +9,8 @@ export type Producto = {
     precio: number;
     stock: number;
     retirado: number;
+    categoria_id: number | null;
+    categoria: string | null;
 };
 
 export async function prepararBaseDatos() {
@@ -18,24 +20,50 @@ export async function prepararBaseDatos() {
             nombre TEXT NOT NULL,
             precio REAL NOT NULL,
             stock INTEGER NOT NULL DEFAULT 0,
-            descontinuado INTEGER NOT NULL DEFAULT 0
+            retirado INTEGER NOT NULL DEFAULT 0
         );
     `);
+
+    const columnas = await db.getAllAsync<{ name: string }>(
+        'PRAGMA table_info(productos)'
+    );
+
+    console.log('Columnas de productos:', columnas);
+
+    if (!columnas.some((columna) => columna.name === 'retirado')) {
+        await db.execAsync(`
+            ALTER TABLE productos
+            ADD COLUMN retirado INTEGER NOT NULL DEFAULT 0;
+        `);
+    }
+
+    const columnasActualizadas = await db.getAllAsync<{ name: string }>(
+        'PRAGMA table_info(productos)'
+    );
+
+    if (!columnasActualizadas.some((columna) => columna.name === 'categoria_id')) {
+        await db.execAsync(`
+            ALTER TABLE productos
+            ADD COLUMN categoria_id INTEGER REFERENCES categorias(id);
+        `);
+    }
 }
 
 export async function guardarProducto(
     nombre: string,
     precio: number,
     stock: number,
-    descontinuado: number
+    retirado: number,
+    categoriaId: number
 ) {
     await db.runAsync(
-        `INSERT INTO productos (nombre, precio, stock, descontinuado)
-         VALUES (?, ?, ?, ?)`,
+        `INSERT INTO productos (nombre, precio, stock, retirado, categoria_id)
+         VALUES (?, ?, ?, ?, ?)`,
         nombre,
         precio,
         stock,
-        descontinuado
+        retirado,
+        categoriaId
     );
 }
 
@@ -45,23 +73,29 @@ export async function obtenerProductos(
     precioMax: string,
     ordenar: boolean
 ): Promise<Producto[]> {
-    let sql = 'SELECT * FROM productos WHERE nombre LIKE ?';
+    let sql = `
+        SELECT p.*, c.nombre AS categoria
+        FROM productos AS p
+        LEFT JOIN categorias AS c ON c.id = p.categoria_id
+        WHERE p.nombre LIKE ?
+    `;
+
     const parametros: (string | number)[] = [`%${nombre}%`];
 
     if (precioMin !== '') {
-        sql += ' AND precio >= ?';
+        sql += ' AND p.precio >= ?';
         parametros.push(Number(precioMin));
     }
 
     if (precioMax !== '') {
-        sql += ' AND precio <= ?';
+        sql += ' AND p.precio <= ?';
         parametros.push(Number(precioMax));
     }
 
     if (ordenar) {
-        sql += ' ORDER BY nombre ASC';
+        sql += ' ORDER BY p.nombre ASC';
     } else {
-        sql += ' ORDER BY id DESC';
+        sql += ' ORDER BY p.id DESC';
     }
 
     return await db.getAllAsync<Producto>(sql, ...parametros);

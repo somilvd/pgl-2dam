@@ -1021,3 +1021,71 @@ Por último, he añadido dos pestañas utilizando Expo Router, manteniendo separ
 ![](./capturas/practica35-guardar-categorias.png)
 
 ![](./capturas/practica35-consultar-categorias.png)
+
+
+## Práctica 36. Asignar categorías a productos
+
+En esta práctica he ampliado la tienda de las prácticas anteriores para permitir asignar categorías a los productos mediante SQLite.
+
+He modificado el archivo `src/api/productos.ts` para añadir el campo `categoria_id` a la tabla `productos`, estableciendo una relación con la tabla `categorias`. También he adaptado la función `guardarProducto()` para almacenar el identificador de la categoría seleccionada.
+
+En el formulario de **Añadir producto** he incorporado un selector utilizando el componente `Picker`, que carga las categorías existentes desde la base de datos. De esta forma, puedo seleccionar una categoría al registrar cada producto.
+
+También he modificado la consulta de productos para utilizar `LEFT JOIN` y recuperar el nombre de la categoría asociada. Así puedo mostrar la categoría correspondiente al consultar los productos.
+
+Por último, he ampliado la pantalla **Consultar categorías** para mostrar los productos asociados a cada categoría. Para ello, he creado la función `obtenerCategoriasConProductos()`, que utiliza una consulta SQL con `LEFT JOIN` para relacionar ambas tablas y mostrar también las categorías que todavía no tienen productos.
+
+### Resultado
+
+![](./capturas/practica36-guardar-producto.png)
+
+![](./capturas/practica36-consultar-categoria.png)
+
+## Práctica 37. Mostrar las categorías
+
+En esta práctica he añadido una nueva pestaña llamada **Mostrar categorías** dentro de la práctica 35, manteniendo las pestañas anteriores de añadir y consultar categorías.
+
+He creado la pantalla `src/screens/tienda/MostrarCategoriasScreen.tsx`, donde recupero las categorías junto con sus productos asociados utilizando la función `obtenerCategoriasConProductos()` del archivo `src/api/categorias.ts`.
+
+Para mostrar la información he utilizado un componente `FlatList`, que permite recorrer y presentar todas las categorías recuperadas de SQLite. Debajo de cada categoría muestro los datos de sus productos relacionados.
+
+También he utilizado `JSON.stringify()` para representar temporalmente los datos de cada producto, incluyendo su identificador, nombre y precio, tal como propone el enunciado.
+
+Por último, he comprobado que las categorías con productos muestran su información y que las categorías sin productos también aparecen, mostrando valores `null` en los datos del producto.
+
+### Resultado
+
+![](./capturas/practica37.png)
+
+## Práctica 38. Propietarios y casas
+
+En esta práctica he desarrollado una aplicación para gestionar propietarios y casas utilizando **React Native, Expo Router y SQLite**.
+
+He organizado la aplicación mediante cuatro pestañas:
+
+- **Añadir propietario:** permite introducir el nombre de una persona propietaria y guardarlo en la base de datos.
+- **Añadir casa:** permite registrar una casa indicando su código (`codigo_casa`) y su dirección.
+- **Asignar casas:** permite seleccionar un propietario y una casa mediante dos desplegables y guardar la relación entre ambos. También he añadido un botón para actualizar las listas cuando se registran nuevos propietarios o casas.
+- **Consultar propietarios:** muestra los propietarios junto con las casas que tienen asignadas.
+
+Para almacenar la información he creado el archivo `src/api/propietarios.ts`, donde he definido tres tablas SQLite:
+
+- `propietarios`: almacena el identificador y el nombre de cada propietario.
+- `casas`: almacena el código y la dirección de cada casa.
+- `propietarios_casas`: relaciona los propietarios con sus casas mediante sus identificadores.
+
+He utilizado una relación de muchos a muchos (N:M), ya que un propietario puede tener varias casas y una misma casa puede pertenecer a varios propietarios. Para conseguirlo, he utilizado una tabla intermedia con claves externas y una clave primaria compuesta que evita repetir asociaciones.
+
+Para consultar los propietarios con sus casas he utilizado una consulta SQL con `LEFT JOIN`, de manera que también aparecen los propietarios que todavía no tienen ninguna casa asignada.
+
+Finalmente, he utilizado `FlatList` para recorrer y mostrar los resultados y `JSON.stringify()` para representar la información de cada casa.
+
+### Resultado
+
+![](./capturas/practica38-propietario.png)
+
+![](./capturas/practica38-añadir-casa.png)
+
+![](./capturas/practica38-asignar-casa.png)
+
+![](./capturas/practica38-consultar-propietarios.png)

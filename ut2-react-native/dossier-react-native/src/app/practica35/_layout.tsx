@@ -16,6 +16,13 @@ export default function CategoriasLayout() {
                     title: 'Consultar categorías',
                 }}
             />
+
+            <Tabs.Screen
+                name="mostrar"
+                options={{
+                    title: 'Mostrar categorías',
+                }}
+            />
         </Tabs>
     );
 }

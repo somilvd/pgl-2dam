@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import {
     Button,
@@ -103,6 +104,9 @@ export default function ConsultarProductosScreen() {
                         <Text>Stock: {item.stock}</Text>
                         <Text>
                             Retirado: {item.retirado === 1 ? 'Sí' : 'No'}
+                        </Text>
+                        <Text>
+                            Categoría: {item.categoria ?? 'Sin categoría'}
                         </Text>
                     </View>
                 )}

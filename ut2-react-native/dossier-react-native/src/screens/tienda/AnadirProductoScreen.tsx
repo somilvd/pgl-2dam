@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
     View,
     Text,
@@ -8,16 +8,43 @@ import {
     StyleSheet,
     Alert,
 } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
 import {
     prepararBaseDatos,
     guardarProducto,
 } from '../../api/productos';
+import {
+    prepararCategorias,
+    obtenerCategorias,
+    Categoria,
+} from '../../api/categorias';
 
 export default function AnadirProductoScreen() {
     const [nombre, setNombre] = useState('');
     const [precio, setPrecio] = useState('');
     const [stock, setStock] = useState('');
     const [retirado, setRetirado] = useState(false);
+    const [categorias, setCategorias] = useState<Categoria[]>([]);
+    const [categoriaId, setCategoriaId] = useState<number | null>(null);
+
+    async function cargarCategorias() {
+        try {
+            await prepararCategorias();
+
+            const datos = await obtenerCategorias();
+            setCategorias(datos);
+
+            if (datos.length > 0) {
+                setCategoriaId(datos[0].id);
+            }
+        } catch {
+            Alert.alert('Error', 'No se pudieron cargar las categorías.');
+        }
+    }
+
+    useEffect(() => {
+        cargarCategorias();
+    }, []);
 
     async function altaProducto() {
         if (!nombre.trim() || !precio.trim() || !stock.trim()) {
@@ -36,6 +63,11 @@ export default function AnadirProductoScreen() {
             return;
         }
 
+        if (categoriaId === null) {
+            Alert.alert('Error', 'Primero debes crear y seleccionar una categoría.');
+            return;
+        }
+
         try {
             await prepararBaseDatos();
 
@@ -43,7 +75,8 @@ export default function AnadirProductoScreen() {
                 nombre.trim(),
                 Number(precio),
                 Number(stock),
-                retirado ? 1 : 0
+                retirado ? 1 : 0,
+                categoriaId
             );
 
             Alert.alert('Correcto', 'Producto guardado correctamente.');
@@ -52,55 +85,72 @@ export default function AnadirProductoScreen() {
             setPrecio('');
             setStock('');
             setRetirado(false);
-        } catch {
-            Alert.alert('Error', 'No se pudo guardar el producto.');
+        } catch (error) {
+            console.log('Error al guardar el producto:', error);
+            Alert.alert('Error', String(error));
         }
-    }
+}
 
-    return (
-        <View style={styles.contenedor}>
-            <Text style={styles.titulo}>Añadir producto</Text>
+return (
+    <View style={styles.contenedor}>
+        <Text style={styles.titulo}>Añadir producto</Text>
 
-            <Text style={styles.etiqueta}>Nombre</Text>
-            <TextInput
-                style={styles.input}
-                value={nombre}
-                onChangeText={setNombre}
-                placeholder="Nombre del producto"
-            />
+        <Text style={styles.etiqueta}>Nombre</Text>
+        <TextInput
+            style={styles.input}
+            value={nombre}
+            onChangeText={setNombre}
+            placeholder="Nombre del producto"
+        />
 
-            <Text style={styles.etiqueta}>Precio</Text>
-            <TextInput
-                style={styles.input}
-                value={precio}
-                onChangeText={setPrecio}
-                placeholder="Precio"
-                keyboardType="decimal-pad"
-            />
+        <Text style={styles.etiqueta}>Precio</Text>
+        <TextInput
+            style={styles.input}
+            value={precio}
+            onChangeText={setPrecio}
+            placeholder="Precio"
+            keyboardType="decimal-pad"
+        />
 
-            <Text style={styles.etiqueta}>Stock</Text>
-            <TextInput
-                style={styles.input}
-                value={stock}
-                onChangeText={setStock}
-                placeholder="Unidades disponibles"
-                keyboardType="numeric"
-            />
+        <Text style={styles.etiqueta}>Stock</Text>
+        <TextInput
+            style={styles.input}
+            value={stock}
+            onChangeText={setStock}
+            placeholder="Unidades disponibles"
+            keyboardType="numeric"
+        />
 
-            <View style={styles.fila}>
-                <Text style={styles.etiqueta}>Retirado</Text>
-                <Switch
-                    value={retirado}
-                    onValueChange={setRetirado}
-                />
-            </View>
+        <Text style={styles.etiqueta}>Categoría</Text>
+        <View style={styles.selector}>
+            <Picker
+                selectedValue={categoriaId}
+                onValueChange={(valor) => setCategoriaId(valor)}
+            >
+                {categorias.map((categoria) => (
+                    <Picker.Item
+                        key={categoria.id}
+                        label={categoria.nombre}
+                        value={categoria.id}
+                    />
+                ))}
+            </Picker>
+        </View>
 
-            <Button
-                title="Guardar producto"
-                onPress={altaProducto}
+        <View style={styles.fila}>
+            <Text style={styles.etiqueta}>Retirado</Text>
+            <Switch
+                value={retirado}
+                onValueChange={setRetirado}
             />
         </View>
-    );
+
+        <Button
+            title="Guardar producto"
+            onPress={altaProducto}
+        />
+    </View>
+);
 }
 
 const styles = StyleSheet.create({
@@ -124,6 +174,12 @@ const styles = StyleSheet.create({
         borderColor: '#ccc',
         borderRadius: 8,
         padding: 12,
+        marginBottom: 18,
+    },
+    selector: {
+        borderWidth: 1,
+        borderColor: '#ccc',
+        borderRadius: 8,
         marginBottom: 18,
     },
     fila: {

@@ -8,23 +8,26 @@ import {
 } from 'react-native';
 import {
     prepararCategorias,
-    obtenerCategorias,
-    Categoria,
+    obtenerCategoriasConProductos,
+    CategoriaConProductos,
 } from '../../api/categorias';
+import { prepararBaseDatos } from '../../api/productos';
 
 export default function ConsultarCategoriasScreen() {
-    const [categorias, setCategorias] = useState<Categoria[]>([]);
+    const [categorias, setCategorias] = useState<CategoriaConProductos[]>([]);
     const [cargando, setCargando] = useState(true);
 
     async function cargarCategorias() {
         try {
             setCargando(true);
-            await prepararCategorias();
 
-            const datos = await obtenerCategorias();
+            await prepararCategorias();
+            await prepararBaseDatos();
+
+            const datos = await obtenerCategoriasConProductos();
             setCategorias(datos);
         } catch {
-            console.log('Error al recuperar las categorías.');
+            console.log('Error al recuperar las categorías y sus productos.');
         } finally {
             setCargando(false);
         }
@@ -36,7 +39,7 @@ export default function ConsultarCategoriasScreen() {
 
     return (
         <View style={styles.contenedor}>
-            <Text style={styles.titulo}>Categorías guardadas</Text>
+            <Text style={styles.titulo}>Categorías y productos</Text>
 
             {cargando ? (
                 <ActivityIndicator size="large" />
@@ -47,12 +50,29 @@ export default function ConsultarCategoriasScreen() {
             ) : (
                 <FlatList
                     data={categorias}
-                    keyExtractor={(item) => item.id.toString()}
+                    keyExtractor={(item) =>
+                        `${item.id}-${item.producto_id}`
+                    }
                     renderItem={({ item }) => (
                         <View style={styles.tarjeta}>
                             <Text style={styles.nombre}>
                                 {item.nombre}
                             </Text>
+
+                            {item.producto_id === null ? (
+                                <Text style={styles.mensajeProducto}>
+                                    Sin productos asociados.
+                                </Text>
+                            ) : (
+                                <View style={styles.producto}>
+                                    <Text style={styles.nombreProducto}>
+                                        {item.producto_nombre}
+                                    </Text>
+                                    <Text>
+                                        Precio: {item.precio} €
+                                    </Text>
+                                </View>
+                            )}
                         </View>
                     )}
                 />
@@ -81,10 +101,25 @@ const styles = StyleSheet.create({
     nombre: {
         fontSize: 18,
         fontWeight: 'bold',
+        marginBottom: 8,
+    },
+    producto: {
+        padding: 10,
+        marginTop: 5,
+        backgroundColor: '#fff',
+        borderRadius: 6,
+    },
+    nombreProducto: {
+        fontSize: 16,
+        fontWeight: 'bold',
     },
     mensaje: {
         fontSize: 16,
         textAlign: 'center',
         marginTop: 20,
+    },
+    mensajeProducto: {
+        fontSize: 14,
+        fontStyle: 'italic',
     },
 });
