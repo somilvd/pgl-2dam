@@ -990,22 +990,6 @@ Por último, he organizado las pantallas en `src/screens/tienda/` y he configura
 
 ![](./capturas/practica34-consultar-producto.png)
 
-
-## Práctica 35. Crear categorías
-
-En esta práctica he ampliado la tienda de la práctica 34 añadiendo una funcionalidad para registrar y consultar categorías mediante SQLite.
-
-He creado el archivo `src/api/categorias.ts`, donde utilizo la misma base de datos `tienda.db` y preparo una nueva tabla llamada `categorias`. También he implementado las funciones `guardarCategoria()` y `obtenerCategorias()` para insertar y recuperar los registros.
-
-He creado dos pantallas: **Añadir categoría**, donde puedo introducir el nombre de una categoría y guardarla, y **Consultar categorías**, donde recupero y muestro las categorías almacenadas mediante `FlatList`.
-
-Por último, he añadido dos pestañas utilizando Expo Router, manteniendo separadas las funcionalidades de registro y consulta. Las categorías se almacenan en una tabla independiente, por lo que se conservan los productos de la práctica anterior.
-
-### Resultado
-
-![](./capturas/practica35.png)
-
-
 ## Práctica 35. Crear categorías
 
 En esta práctica he ampliado la tienda de la práctica 34 añadiendo una funcionalidad para registrar y consultar categorías mediante SQLite.
@@ -1089,3 +1073,26 @@ Finalmente, he utilizado `FlatList` para recorrer y mostrar los resultados y `JS
 ![](./capturas/practica38-asignar-casa.png)
 
 ![](./capturas/practica38-consultar-propietarios.png)
+
+## Práctica 39. Eliminar asociaciones y transacciones
+
+En esta práctica he ampliado la aplicación de propietarios y casas de la práctica anterior.
+
+He añadido una pestaña para eliminar asociaciones entre propietarios y casas. Para ello, introduzco el identificador del propietario y el código de la casa. Al pulsar el botón, se elimina únicamente la fila correspondiente de la tabla `propietarios_casas`, sin borrar los datos del propietario ni de la casa.
+
+También he añadido una pestaña de transacciones que permite guardar dos casas a la vez. Para ello, he utilizado `withExclusiveTransactionAsync()` de Expo SQLite, agrupando las dos inserciones dentro de una misma transacción.
+
+Si las dos casas se guardan correctamente, aparece un mensaje de confirmación. Si alguna inserción falla, por ejemplo porque el código de una casa ya existe, se revierten todas las operaciones.
+
+He comprobado ambos casos:
+- La eliminación de una asociación no afecta a las entidades principales ni a las demás asociaciones.
+
+![](./capturas/practica39.png)
+
+![](./capturas/practica39-eliminacion.png)
+
+- Cuando una de las casas tiene un código repetido, la transacción falla y tampoco se guarda la primera casa.
+
+![](./capturas/practica39-transaccion.png)
+
+![](./capturas/practica39-error-transaccion.png)

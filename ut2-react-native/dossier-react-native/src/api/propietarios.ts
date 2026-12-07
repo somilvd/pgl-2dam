@@ -101,3 +101,33 @@ export async function obtenerPropietariosConCasas(): Promise<PropietarioConCasa[
         ORDER BY p.nombre ASC, c.direccion ASC;
     `);
 }
+
+export async function eliminarAsociacion(
+    propietarioId: number,
+    codigoCasa: string
+) {
+    await db.runAsync(
+        `DELETE FROM propietarios_casas
+         WHERE propietario_id = ? AND codigo_casa = ?`,
+        propietarioId,
+        codigoCasa
+    );
+}
+
+export type CasaNueva = {
+    codigo_casa: string;
+    direccion: string;
+};
+
+export async function guardarVariasCasas(casasNuevas: CasaNueva[]) {
+    await db.withExclusiveTransactionAsync(async (tx) => {
+        for (const casa of casasNuevas) {
+            await tx.runAsync(
+                `INSERT INTO casas (codigo_casa, direccion)
+                 VALUES (?, ?)`,
+                casa.codigo_casa,
+                casa.direccion
+            );
+        }
+    });
+}
